@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: "Cleaned and standardised orders with derived fields for SLA tracking and time slot bucketing."
+    columns:
+      - name: order_id
+        description: "Unique order identifier."
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "Foreign key to stg_customers."
+        tests:
+          - not_null
+      - name: product_id
+        description: "Foreign key to stg_products."
+        tests:
+          - not_null
+      - name: status
+        description: "Normalised order status."
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['delivered', 'cancelled', 'pending']
+      - name: is_sla_breach
+        description: "True if delivery took more than 45 minutes."
+        tests:
+          - not_null
+
+  - name: stg_customers
+    description: "Cleaned customer records with full name and normalised email."
+    columns:
+      - name: customer_id
+        description: "Unique customer identifier."
+        tests:
+          - unique
+          - not_null
+      - name: segment
+        description: "Customer segment."
+        tests:
+          - accepted_values:
+              values: ['Regular', 'Premium', 'New']
+
+  - name: stg_products
+    description: "Cleaned product catalogue with price tier classification."
+    columns:
+      - name: product_id
+        description: "Unique product identifier."
+        tests:
+          - unique
+          - not_null
+      - name: price_tier
+        description: "Budget / Mid-Range / Premium based on unit price."
+        tests:
+          - accepted_values:
+              values: ['Budget', 'Mid-Range', 'Premium']
+
+  - name: stg_riders
+    description: "Cleaned rider data with performance tier classification."
+    columns:
+      - name: rider_id
+        description: "Unique rider identifier."
+        tests:
+          - unique
+          - not_null

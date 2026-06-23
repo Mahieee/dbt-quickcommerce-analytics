@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: orders_summary
+    description: >
+      Order-level fact table joining orders, customers, products, and riders.
+      Central model for operational dashboards and executive reporting.
+    columns:
+      - name: order_id
+        description: "Unique order identifier."
+        tests:
+          - unique
+          - not_null
+      - name: status
+        description: "Order status."
+        tests:
+          - accepted_values:
+              values: ['delivered', 'cancelled', 'pending']
+      - name: total_amount
+        description: "Total order value in INR."
+        tests:
+          - not_null
+
+  - name: customer_metrics
+    description: >
+      Customer-level aggregated metrics including total revenue, LTV tier,
+      cancellation rate, and average delivery time. Used for customer
+      segmentation and retention analysis.
+    columns:
+      - name: customer_id
+        description: "Unique customer identifier."
+        tests:
+          - unique
+          - not_null
+      - name: ltv_tier
+        description: "Customer lifetime value tier."
+        tests:
+          - accepted_values:
+              values: ['High Value', 'Mid Value', 'Low Value']
+      - name: cancellation_rate_pct
+        description: "Percentage of orders cancelled by this customer."
+        tests:
+          - not_null
+
+  - name: product_performance
+    description: >
+      Product-level sales, revenue, and delivery performance metrics.
+      Used for inventory planning and category management.
+    columns:
+      - name: product_id
+        description: "Unique product identifier."
+        tests:
+          - unique
+          - not_null
+      - name: rank_in_category
+        description: "Demand rank within product category (1 = best seller)."
+        tests:
+          - not_null
+
+  - name: delivery_sla_analysis
+    description: >
+      Monthly delivery SLA performance by city. Flags cities as Healthy,
+      Warning, At Risk, or Critical based on breach rate.
+      SLA threshold: 45 minutes.
+    columns:
+      - name: sla_status
+        description: "SLA health status for the city-month."
+        tests:
+          - accepted_values:
+              values: ['Healthy', 'Warning', 'At Risk', 'Critical']

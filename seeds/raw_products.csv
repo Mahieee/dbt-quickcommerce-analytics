@@ -1,0 +1,21 @@
+product_id,product_name,category,price,stock_qty
+P001,Tata Salt 1kg,Grocery,28,423
+P002,Amul Butter 500g,Dairy,270,77
+P003,Lay's Classic Chips,Snacks,20,394
+P004,Coca-Cola 2L,Beverages,95,384
+P005,Dove Soap Bar,Personal Care,55,380
+P006,Basmati Rice 5kg,Grocery,450,100
+P007,Amul Milk 1L,Dairy,58,81
+P008,Kurkure Masala,Snacks,20,256
+P009,Tropicana Orange 1L,Beverages,120,422
+P010,Head Shoulders Shampoo,Personal Care,340,223
+P011,Maggi Noodles 12pk,Grocery,150,459
+P012,Paneer 200g,Dairy,90,491
+P013,Haldiram Bhujia,Snacks,75,105
+P014,Bisleri Water 5L,Beverages,55,177
+P015,Colgate Toothpaste,Personal Care,115,148
+P016,Wheat Atta 10kg,Grocery,380,147
+P017,Amul Dahi 400g,Dairy,55,324
+P018,Real Fruit Juice 1L,Beverages,130,279
+P019,Lays Baked,Snacks,20,121
+P020,Vim Dishwash Liquid,Personal Care,180,266

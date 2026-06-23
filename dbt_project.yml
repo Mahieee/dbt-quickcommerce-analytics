@@ -1,0 +1,26 @@
+name: 'quickcommerce_analytics'
+version: '1.0.0'
+config-version: 2
+
+profile: 'quickcommerce_analytics'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  quickcommerce_analytics:
+    staging:
+      +materialized: view
+      +schema: staging
+    marts:
+      +materialized: table
+      +schema: marts
+
+seeds:
+  quickcommerce_analytics:
+    +schema: raw

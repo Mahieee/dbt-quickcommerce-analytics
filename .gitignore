@@ -1,0 +1,19 @@
+# DBT
+target/
+dbt_packages/
+logs/
+*.duckdb
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

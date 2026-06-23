@@ -1,0 +1,16 @@
+rider_id,rider_name,city,rating,is_active
+R01,Rider 1,Bangalore,3.9,true
+R02,Rider 2,Mumbai,4.2,false
+R03,Rider 3,Chennai,3.6,true
+R04,Rider 4,Chennai,4.8,false
+R05,Rider 5,Bangalore,3.7,true
+R06,Rider 6,Bangalore,4.8,false
+R07,Rider 7,Bangalore,4.1,false
+R08,Rider 8,Delhi,4.9,true
+R09,Rider 9,Delhi,4.1,false
+R10,Rider 10,Chennai,4.5,true
+R11,Rider 11,Bangalore,3.9,false
+R12,Rider 12,Chennai,4.6,true
+R13,Rider 13,Delhi,3.6,true
+R14,Rider 14,Chennai,4.9,true
+R15,Rider 15,Mumbai,4.9,true
